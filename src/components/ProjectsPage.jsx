@@ -52,7 +52,7 @@ function matchesFilter(project, filter) {
   return true;
 }
 
-export default function ProjectsPage({ onBack, onGoServices }) {
+export default function ProjectsPage({ onBack, onGoServices, onGoContact }) {
   const [filter, setFilter] = useState('all');
   const filtered = ALL_PROJECTS.filter((p) => matchesFilter(p, filter));
 
@@ -198,14 +198,13 @@ export default function ProjectsPage({ onBack, onGoServices }) {
             >
               Visit GitHub <ArrowUpRight size={15} />
             </a>
-            <a
+            <button
+              type="button"
               className="pill-secondary"
-              href={PROFILE.gmailUrl}
-              target="_blank"
-              rel="noreferrer"
+              onClick={onGoContact}
             >
               Start a project <ArrowUpRight size={15} />
-            </a>
+            </button>
           </div>
         </motion.div>
       </div>

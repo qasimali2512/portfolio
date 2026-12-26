@@ -5,11 +5,11 @@ export const PROFILE = {
   gmailUrl: 'https://mail.google.com/mail/?view=cm&fs=1&to=qasimali251204@gmail.com',
   phone: '+92 341 6276564',
   whatsappUrl: 'https://wa.me/923416276564',
-  location: 'Arifwala, Punjab, Pakistan',
+  location: 'Punjab, Pakistan',
   github: 'https://github.com/qasimali2512',
   linkedin: 'https://www.linkedin.com/in/qasimali2512/',
   cvUrl: `${import.meta.env.BASE_URL}Qasim-Ali-CV.pdf`,
-  photo: `${import.meta.env.BASE_URL}profile.jpg`,
+  photo: `${import.meta.env.BASE_URL}Professional%20Portrait%20Cutout.png`,
   availability: 'Available for work',
   roles: [
     'Agentic AI Engineer',
@@ -375,7 +375,7 @@ export const TIMELINE = [
   },
   {
     year: '2025',
-    range: 'JUN 2025 — AUG 2026',
+    range: 'JUN 2025 — AUG 2025',
     role: 'Software Engineer Intern',
     org: 'Spadasoft',
     summary:
@@ -400,9 +400,9 @@ export const TIMELINE = [
   },
   {
     year: '2023',
-    range: "'23 — PRESENT",
+    range: "'23 — 27'",
     role: 'B.S. in Computer Science',
-    org: 'COMSATS University Islamabad, Sahiwal Campus',
+    org: 'COMSATS University Islamabad',
     summary:
       'Pursuing Bachelor of Science in Computer Science with a focus on Artificial Intelligence, system design, and software architecture.',
     bullets: [

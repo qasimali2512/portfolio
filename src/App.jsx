@@ -24,6 +24,7 @@ import DoorInterior from './components/DoorInterior';
 import TimelineSection from './components/TimelineSection';
 import ServicesPage from './components/ServicesPage';
 import ProjectsPage from './components/ProjectsPage';
+import ContactPage from './components/ContactPage';
 import './App.css';
 
 function usePakistanTime() {
@@ -51,6 +52,7 @@ function usePakistanTime() {
 
 export default function App() {
   const [activePage, setActivePage] = useState('home');
+  const [contactTopic, setContactTopic] = useState('');
   const [openDoorId, setOpenDoorId] = useState(null);
   const [roleIndex, setRoleIndex] = useState(0);
   const [mobileMenu, setMobileMenu] = useState(false);
@@ -64,9 +66,12 @@ export default function App() {
     return () => clearInterval(timer);
   }, []);
 
-  const navigatePage = (page) => {
+  const navigatePage = (page, topic = '') => {
     setMobileMenu(false);
     setOpenDoorId(null);
+    if (page === 'contact') {
+      setContactTopic(topic);
+    }
     setActivePage(page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -143,7 +148,11 @@ export default function App() {
             >
               Projects
             </button>
-            <button type="button" onClick={() => scrollToSection('contact')}>
+            <button
+              type="button"
+              className={!openDoorId && activePage === 'contact' ? 'is-active' : ''}
+              onClick={() => navigatePage('contact')}
+            >
               Contact
             </button>
           </nav>
@@ -191,7 +200,7 @@ export default function App() {
               <button type="button" onClick={() => navigatePage('projects')}>
                 Projects
               </button>
-              <button type="button" onClick={() => scrollToSection('contact')}>
+              <button type="button" onClick={() => navigatePage('contact')}>
                 Contact
               </button>
             </motion.div>
@@ -206,19 +215,27 @@ export default function App() {
             doorId={openDoorId}
             onBack={handleCloseDoor}
             onSelectDoor={handleOpenDoor}
-            onStartProject={() => scrollToSection('contact')}
+            onStartProject={(projectName) => navigatePage('contact', projectName || '')}
           />
         ) : activePage === 'services' ? (
           <ServicesPage
             key="services-page"
             onBack={() => navigatePage('home')}
             onGoProjects={() => navigatePage('projects')}
+            onGoContact={(serviceTitle) => navigatePage('contact', serviceTitle || '')}
           />
         ) : activePage === 'projects' ? (
           <ProjectsPage
             key="projects-page"
             onBack={() => navigatePage('home')}
             onGoServices={() => navigatePage('services')}
+            onGoContact={() => navigatePage('contact')}
+          />
+        ) : activePage === 'contact' ? (
+          <ContactPage
+            key="contact-page"
+            initialTopic={contactTopic}
+            onBack={() => navigatePage('home')}
           />
         ) : (
           <motion.main
@@ -273,7 +290,7 @@ export default function App() {
                     <button
                       type="button"
                       className="pill-cta"
-                      onClick={() => scrollToSection('contact')}
+                      onClick={() => navigatePage('contact')}
                     >
                       Start a project <ArrowRight size={15} />
                     </button>
@@ -307,10 +324,6 @@ export default function App() {
                   >
                     <img src={PROFILE.photo} alt={PROFILE.fullName} />
                     <div className="portrait-scrim" />
-                    <div className="portrait-badge">
-                      <span>My story</span>
-                      <ArrowUpRight size={14} />
-                    </div>
                   </div>
                 </motion.div>
               </div>
@@ -410,14 +423,13 @@ export default function App() {
                 </p>
 
                 <div className="cta-actions">
-                  <a
+                  <button
+                    type="button"
                     className="pill-cta"
-                    href={PROFILE.gmailUrl}
-                    target="_blank"
-                    rel="noreferrer"
+                    onClick={() => navigatePage('contact')}
                   >
                     Start a project <ArrowRight size={15} />
-                  </a>
+                  </button>
                   <button
                     type="button"
                     className="pill-secondary"
