@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowUpRight, CheckCircle2, Code2, ExternalLink, Layers } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Check, CheckCircle2, Code2, ExternalLink, Layers, Sparkles } from 'lucide-react';
 import { DOORS } from '../data/portfolioData';
 
 export default function DoorInterior({ doorId, onBack, onSelectDoor, onStartProject }) {
@@ -43,6 +43,33 @@ export default function DoorInterior({ doorId, onBack, onSelectDoor, onStartProj
           <h1>{door.title}</h1>
           <p>{door.description}</p>
         </div>
+
+        <motion.div
+          className="interior-overview-card"
+          style={{ '--door-accent': door.accent }}
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, delay: 0.05 }}
+        >
+          <div className="overview-head">
+            <span className="overview-badge">
+              <Sparkles size={13} style={{ color: door.accent }} /> CORE CAPABILITIES &amp; ARCHITECTURE
+            </span>
+            <span className="overview-count">
+              {door.projects.length} {door.projects.length === 1 ? 'Project' : 'Projects'} Inside
+            </span>
+          </div>
+          <div className="overview-bullets">
+            {door.bullets.map((bullet) => (
+              <div key={bullet} className="overview-bullet-item">
+                <span className="overview-check" style={{ borderColor: door.accent, color: door.accent }}>
+                  <Check size={12} />
+                </span>
+                <span>{bullet}</span>
+              </div>
+            ))}
+          </div>
+        </motion.div>
 
         <div className="interior-projects">
           {door.projects.map((project, index) => (

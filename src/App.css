@@ -799,8 +799,72 @@ a {
 }
 
 .interior-hero {
-  max-width: 680px;
-  margin-bottom: 56px;
+  max-width: 720px;
+  margin-bottom: 28px;
+}
+
+.interior-overview-card {
+  padding: 24px 28px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--door-accent, var(--gold));
+  margin-bottom: 44px;
+}
+
+.overview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.overview-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  color: var(--text-muted);
+}
+
+.overview-count {
+  font-size: 0.76rem;
+  color: var(--text-dim);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.overview-bullets {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 24px;
+}
+
+.overview-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #d4d6dc;
+}
+
+.overview-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
 }
 
 .interior-kicker {
@@ -920,25 +984,40 @@ a {
   display: flex;
   flex-direction: column;
   align-items: center;
+  transition: transform 0.35s ease;
+}
+
+.showcase-row:hover .imac-monitor {
+  transform: translateY(-4px);
 }
 
 .imac-bezel {
   width: 100%;
-  padding: 12px;
-  border-radius: 16px 16px 0 0;
-  background: #0d0e11;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 13px;
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(180deg, #15171d 0%, #0b0c10 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
 }
 
 .imac-screen {
-  border-radius: 8px;
+  position: relative;
+  border-radius: 9px;
   overflow: hidden;
-  min-height: 240px;
+  min-height: 248px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   background: #14171d;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.imac-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 45%);
 }
 
 .theme-dark-terminal .imac-screen {
@@ -1863,7 +1942,8 @@ a {
   .toolkit-grid,
   .diff-grid,
   .services-grid,
-  .projects-grid {
+  .projects-grid,
+  .overview-bullets {
     grid-template-columns: 1fr;
   }
 
