@@ -295,7 +295,8 @@ a {
 
 .hero-right {
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
+  padding-right: 18px;
 }
 
 .portrait-card {

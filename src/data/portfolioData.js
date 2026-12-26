@@ -9,7 +9,7 @@ export const PROFILE = {
   github: 'https://github.com/qasimali2512',
   linkedin: 'https://www.linkedin.com/in/qasimali2512/',
   cvUrl: `${import.meta.env.BASE_URL}Qasim-Ali-CV.pdf`,
-  photo: `${import.meta.env.BASE_URL}Professional%20Portrait%20Cutout.png`,
+  photo: `${import.meta.env.BASE_URL}Profile-pic.png`,
   availability: 'Available for work',
   roles: [
     'Agentic AI Engineer',
