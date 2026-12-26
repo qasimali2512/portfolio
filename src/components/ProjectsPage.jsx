@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Code2, Layers } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Code2, ExternalLink, Layers } from 'lucide-react';
 import { ALL_PROJECTS, PROFILE } from '../data/portfolioData';
 
 const FILTERS = [
   { id: 'all', label: 'All Projects' },
   { id: 'agentic', label: 'Agentic AI' },
   { id: 'automation', label: 'Automation & Voice' },
+  { id: 'ml', label: 'ML & Prediction' },
   { id: 'fullstack', label: 'Full-Stack & Apps' },
 ];
 
@@ -14,13 +15,39 @@ function matchesFilter(project, filter) {
   if (filter === 'all') return true;
   const text = `${project.type} ${project.name} ${project.stack.join(' ')}`.toLowerCase();
   if (filter === 'agentic') {
-    return text.includes('agent') || text.includes('llm') || text.includes('jarvis') || text.includes('lead');
+    return (
+      text.includes('agent') ||
+      text.includes('llm') ||
+      text.includes('jarvis') ||
+      text.includes('lead') ||
+      text.includes('chatbot')
+    );
   }
   if (filter === 'automation') {
-    return text.includes('automation') || text.includes('voice') || text.includes('social') || text.includes('n8n');
+    return (
+      text.includes('automation') ||
+      text.includes('voice') ||
+      text.includes('social') ||
+      text.includes('n8n')
+    );
+  }
+  if (filter === 'ml') {
+    return (
+      text.includes('machine learning') ||
+      text.includes('scikit-learn') ||
+      text.includes('predictor') ||
+      text.includes('ml prediction')
+    );
   }
   if (filter === 'fullstack') {
-    return text.includes('react') || text.includes('fastapi') || text.includes('flutter') || text.includes('meeting');
+    return (
+      text.includes('react') ||
+      text.includes('fastapi') ||
+      text.includes('flutter') ||
+      text.includes('storefront') ||
+      text.includes('e-commerce') ||
+      text.includes('classroom')
+    );
   }
   return true;
 }
@@ -60,8 +87,8 @@ export default function ProjectsPage({ onBack, onGoServices }) {
           </span>
           <h1>Selected engineering work</h1>
           <p>
-            Production-minded AI agents, voice &amp; lead generation platforms, hybrid
-            AST code reviewers, and real-time collaborative apps.
+            Live deployed AI products, multi-agent systems, voice &amp; lead
+            platforms, ML predictors, and full-stack applications.
           </p>
         </motion.div>
 
@@ -97,30 +124,56 @@ export default function ProjectsPage({ onBack, onGoServices }) {
                 layout
                 key={proj.name}
                 className="project-card"
+                style={{ '--proj-accent': proj.accent || '#dfb86c' }}
                 initial={{ opacity: 0, scale: 0.96, y: 16 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: -10 }}
                 transition={{ duration: 0.3, delay: idx * 0.04 }}
               >
+                <div className="project-card-bar" />
                 <div className="diff-top">
                   <span className="diff-num">{proj.num}</span>
-                  <span className="diff-tag">{proj.type}</span>
+                  <div className="project-badges">
+                    {proj.live && (
+                      <span className="live-pill">
+                        <i /> Live
+                      </span>
+                    )}
+                    <span className="diff-tag">{proj.type}</span>
+                  </div>
                 </div>
+
                 <h3>{proj.name}</h3>
                 <p>{proj.desc}</p>
+
                 <div className="diff-tools">
                   {proj.stack.map((tech) => (
                     <span key={tech}>{tech}</span>
                   ))}
                 </div>
-                <a
-                  href={proj.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="project-repo-link"
-                >
-                  <Code2 size={14} /> View on GitHub <ArrowUpRight size={13} />
-                </a>
+
+                <div className="project-card-actions">
+                  {proj.live && (
+                    <a
+                      href={proj.live}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="project-live-btn"
+                    >
+                      <ExternalLink size={13} /> Live Demo <ArrowUpRight size={13} />
+                    </a>
+                  )}
+                  {proj.github && (
+                    <a
+                      href={proj.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="project-github-btn"
+                    >
+                      <Code2 size={14} /> GitHub <ArrowUpRight size={13} />
+                    </a>
+                  )}
+                </div>
               </motion.article>
             ))}
           </AnimatePresence>

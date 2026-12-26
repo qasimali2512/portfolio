@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowUpRight, CheckCircle2, Layers } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, CheckCircle2, Code2, ExternalLink, Layers } from 'lucide-react';
 import { DOORS } from '../data/portfolioData';
 
 export default function DoorInterior({ doorId, onBack, onSelectDoor, onStartProject }) {
@@ -75,9 +75,29 @@ export default function DoorInterior({ doorId, onBack, onSelectDoor, onStartProj
                 </div>
 
                 <div className="showcase-actions">
+                  {project.live && (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="pill-cta"
+                    >
+                      <ExternalLink size={14} /> Live Demo <ArrowUpRight size={15} />
+                    </a>
+                  )}
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="pill-secondary"
+                    >
+                      <Code2 size={14} /> GitHub <ArrowUpRight size={14} />
+                    </a>
+                  )}
                   <button
                     type="button"
-                    className="pill-cta"
+                    className="pill-secondary"
                     onClick={onStartProject}
                   >
                     Build something similar <ArrowUpRight size={15} />
